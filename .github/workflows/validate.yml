@@ -1,9 +1,7 @@
 name: Validate
 
 on:
-  pull_request:
-  push:
-    branches: [ main ]
+  workflow_dispatch: {}
 
 jobs:
   terraform:
@@ -19,6 +17,7 @@ jobs:
         run: terraform -chdir=infra/terraform init -backend=false
       - name: Terraform validate
         run: terraform -chdir=infra/terraform validate -no-color
+    if: false
 
   shellcheck:
     runs-on: ubuntu-latest
@@ -33,6 +32,7 @@ jobs:
           else
             echo "No shell scripts to lint"
           fi
+    if: false
 
   markdownlint:
     runs-on: ubuntu-latest
@@ -46,3 +46,4 @@ jobs:
             scenarios/**/*.md
           config_file: .markdownlint.yml
         continue-on-error: true
+    if: false

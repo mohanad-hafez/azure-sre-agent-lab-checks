@@ -1,24 +1,7 @@
 name: Destroy SRE Agent Lab
 
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: "Target environment"
-        type: choice
-        options:
-          - sbox
-          - demo
-          - dev
-        default: sbox
-      destroy:
-        description: "tf_destroy"
-        required: true
-        type: boolean
-        default: false
-  schedule:
-    - cron: "0 20 * * *"
-      timezone: "Europe/London"
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -70,3 +53,4 @@ jobs:
 
       - name: Terraform destroy
         run: terraform -chdir=infra/terraform destroy -auto-approve -refresh=false -var-file=environments/${{ matrix.environment }}.tfvars
+    if: false
