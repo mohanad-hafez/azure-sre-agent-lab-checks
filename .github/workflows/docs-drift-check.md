@@ -5,11 +5,9 @@ description: |
   pull request.
 
 on:
-  schedule:
-    - cron: "weekly on monday"
   workflow_dispatch:
 
-if: github.repository_owner == 'nchang90'
+if: github.repository_owner == 'mohanad-hafez'
 
 # copilot-requests lets the engine use the built-in github.token, so this
 # workflow needs no COPILOT_GITHUB_TOKEN secret.

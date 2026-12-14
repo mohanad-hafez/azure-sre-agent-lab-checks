@@ -1,35 +1,7 @@
 name: Deploy SRE Agent Lab
 run-name: Deploy SRE Agent Lab — ${{ inputs.environment }}
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: "Target environment"
-        type: choice
-        options:
-          - demo
-          - sbox
-          - dev
-        default: sbox
-      runtime:
-        description: "Application runtime"
-        type: choice
-        options:
-          - containerapps
-          - webapp
-          - aks
-        default: containerapps
-      plan:
-        description: "Run Terraform plan"
-        type: boolean
-        default: true
-      apply:
-        description: "Run Terraform apply"
-        type: boolean
-        default: true
-
-  schedule:
-    - cron: "0 10 * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -82,3 +54,4 @@ jobs:
       - name: Deploy
         if: github.event_name == 'schedule' || inputs.apply
         run: bash scripts/deploy.sh "${ENVIRONMENT}" tfplan
+    if: false
