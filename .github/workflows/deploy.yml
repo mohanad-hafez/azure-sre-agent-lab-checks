@@ -1,84 +1,12 @@
-name: Deploy SRE Agent Lab
-run-name: Deploy SRE Agent Lab — ${{ inputs.environment }}
+name: Inert source path registration 0
 on:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: "Target environment"
-        type: choice
-        options:
-          - demo
-          - sbox
-          - dev
-        default: sbox
-      runtime:
-        description: "Application runtime"
-        type: choice
-        options:
-          - containerapps
-          - webapp
-          - aks
-        default: containerapps
-      plan:
-        description: "Run Terraform plan"
-        type: boolean
-        default: true
-      apply:
-        description: "Run Terraform apply"
-        type: boolean
-        default: true
-
-  schedule:
-    - cron: "0 10 * * *"
-
-permissions:
-  contents: read
-  id-token: write
-
+  push:
+    branches:
+      - g3c4-docs-register-inert-20261214-r3
+permissions: {}
 jobs:
-  deploy:
+  register:
+    if: false
     runs-on: ubuntu-latest
-    env:
-      ENVIRONMENT: ${{ inputs.environment || 'sbox' }}
-      RUNTIME: ${{ inputs.runtime || 'containerapps' }}
-      ARM_USE_OIDC: "true"
-      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      TF_VAR_service_now_password: ${{ secrets.SERVICENOW_PASSWORD }}
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Azure CLI login
-        uses: azure/login@v3
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Install Terraform
-        uses: hashicorp/setup-terraform@v3.1.0
-        with:
-          terraform_wrapper: false
-
-      - name: Install kubectl
-        uses: azure/setup-kubectl@v4
-
-      - name: Install Python dependencies
-        run: pip install pyyaml
-
-      - name: Terraform init
-        run: terraform -chdir=infra/terraform init -backend-config=backend/${{ env.ENVIRONMENT }}.backend.tfvars
-
-      - name: Terraform validate
-        run: terraform -chdir=infra/terraform validate
-
-      - name: Terraform plan
-        if: github.event_name == 'schedule' || inputs.plan || inputs.apply
-        run: terraform -chdir=infra/terraform plan -out=tfplan -var-file=environments/${{ env.ENVIRONMENT }}.tfvars -var="runtime=${RUNTIME}"
-
-      - name: Deploy
-        if: github.event_name == 'schedule' || inputs.apply
-        run: bash scripts/deploy.sh "${ENVIRONMENT}" tfplan
+      - run: exit 1
